@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Samuella 🩷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #3a0a24;
+    --pink-hot: #ff3e9a;
+    --pink-mid: #ff8fc7;
+    --pink-blush: #ffd6e8;
+    --cream: #fff6fa;
+    --gold: #ffd76a;
+    --plum: #4a0e2e;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+    background: radial-gradient(ellipse at 50% -10%, #6e1745 0%, var(--bg-deep) 55%, #26051a 100%);
+    font-family:'Quicksand', sans-serif;
+    color: var(--cream);
+    overflow-x:hidden;
+  }
+
+  #stage{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 20px 60px;
+    text-align:center;
+  }
+
+  /* Floating ambient hearts in background */
+  .bg-heart{
+    position:absolute;
+    opacity:0.18;
+    pointer-events:none;
+    filter: blur(0.3px);
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    from{ transform: translateY(110vh) rotate(0deg); }
+    to{ transform: translateY(-15vh) rotate(25deg); }
+  }
+
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    letter-spacing: 0.35em;
+    text-transform:uppercase;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  h1.title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    margin: 0 0 8px;
+    color: var(--cream);
+    text-shadow: 0 0 30px rgba(255,62,154,0.55);
+    line-height: 1.05;
+  }
+  h1.title .name{
+    color: var(--pink-mid);
+    background: linear-gradient(90deg, var(--pink-hot), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p.sub{
+    max-width: 480px;
+    font-size: clamp(1rem, 2.4vw, 1.15rem);
+    color: var(--pink-blush);
+    margin: 0 0 36px;
+    line-height:1.5;
+  }
+
+  /* --- Challenge card --- */
+  #challenge{
+    position:relative;
+    width: min(560px, 92vw);
+    background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,182,215,0.35);
+    border-radius: 28px;
+    padding: 28px 24px 34px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  #challenge h2{
+    font-family:'Baloo 2', sans-serif;
+    font-size: 1.35rem;
+    margin: 0 0 6px;
+    color: var(--cream);
+  }
+  #challenge p.instructions{
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    color: var(--pink-blush);
+  }
+
+  /* Progress heart meter */
+  .meter-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .meter-track{
+    position:relative;
+    flex:1;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    overflow:hidden;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .meter-fill{
+    height:100%;
+    width:0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink-hot), var(--gold));
+    transition: width 0.35s ease;
+  }
+  .meter-count{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size: 0.95rem;
+    min-width: 46px;
+    color: var(--gold);
+  }
+
+  /* Catch zone */
+  #catch-zone{
+    position:relative;
+    width:100%;
+    height: 300px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 100%, rgba(255,62,154,0.18), transparent 70%);
+    border: 1px dashed rgba(255,182,215,0.3);
+    overflow:hidden;
+    touch-action: manipulation;
+  }
+
+  .catch-heart{
+    position:absolute;
+    bottom: -40px;
+    font-size: 30px;
+    cursor: pointer;
+    user-select:none;
+    animation-name: rise;
+    animation-timing-function: linear;
+    filter: drop-shadow(0 0 6px rgba(255,143,199,0.6));
+    transition: transform 0.15s ease;
+  }
+  .catch-heart:hover{ transform: scale(1.15); }
+  @keyframes rise{
+    from{ transform: translateY(0) rotate(0deg); }
+    to{ transform: translateY(-340px) rotate(15deg); }
+  }
+  .pop{
+    animation: popOut 0.35s forwards !important;
+    pointer-events:none;
+  }
+  @keyframes popOut{
+    to{ transform: scale(1.8); opacity:0; }
+  }
+
+  #start-btn, #replay-btn{
+    margin-top: 18px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size: 1rem;
+    color: var(--plum);
+    background: linear-gradient(90deg, var(--gold), var(--pink-mid));
+    border: none;
+    padding: 13px 30px;
+    border-radius: 999px;
+    cursor:pointer;
+    box-shadow: 0 8px 22px rgba(255,143,199,0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #start-btn:hover, #replay-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(255,143,199,0.5);
+  }
+  #start-btn:active, #replay-btn:active{ transform: translateY(0); }
+
+  .hint{
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: rgba(255,214,232,0.7);
+  }
+
+  /* --- Reveal --- */
+  #reveal{
+    display:none;
+    width: min(600px, 92vw);
+    animation: fadeUp 0.9s ease forwards;
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(24px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  #reveal .card{
+    background: linear-gradient(165deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,214,232,0.4);
+    border-radius: 30px;
+    padding: 40px 30px 34px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  }
+  #reveal h2{
+    font-family:'Baloo 2', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin: 0 0 16px;
+    color: var(--gold);
+  }
+  #reveal p{
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--cream);
+    margin: 0 0 14px;
+  }
+  #reveal .cake{
+    font-size: 3rem;
+    margin-bottom: 10px;
+  }
+  #reveal .sign{
+    margin-top: 18px;
+    font-family:'Baloo 2', sans-serif;
+    font-size: 1rem;
+    color: var(--pink-mid);
+  }
+
+  #confetti-canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 50;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-heart, .catch-heart{ animation: none !important; display:none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="stage">
+  <div class="eyebrow">warning: trial by hearts ahead</div>
+  <h1 class="title">Happy Birthday,<br><span class="name">Samuella</span> 🎉</h1>
+  <p class="sub">Your birthday wish is locked behind a real challenge. Catch <strong>15 hearts</strong> in <strong>60 seconds</strong>, dodge the junk falling with them, and don't mess it up.</p>
+
+  <div id="challenge">
+    <h2>Catch the blessings, dodge the nonsense</h2>
+    <p class="instructions">Tap the pink hearts. Leave the socks and potatoes alone — they're decoys, and clicking them costs you. Consider it a life lesson.</p>
+
+    <div class="meter-wrap">
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="meter-count" id="meterCount">0/15</div>
+      <div class="meter-count" id="timerCount">20s</div>
+    </div>
+
+    <div id="catch-zone"></div>
+
+    <button id="start-btn">Start the challenge</button>
+    <div class="hint" id="hint">Whenever you're ready. No rush. (There's a timer though.)</div>
+  </div>
+
+  <div id="reveal">
+    <div class="card">
+      <div class="cake">🎂🎉</div>
+      <h2>You survived. Happy birthday, Samuella!</h2>
+      <p>Congrats, you dodged the socks and the potatoes — a real accomplishment, honestly more impressive than most of what you'll do this year (kidding, mostly).</p>
+      <p>On the real side: God has carried you through a lot to get here, and He's not stopping now. Here's to a year loaded with favor, breakthroughs, answered prayers, and way fewer distractions than what was just falling on your screen. Stay grateful, stay faithful, stay exactly as unbothered as you are.</p>
+      <p>Now go eat the cake, wear the pink if you want to, and enjoy being a year older and, allegedly, wiser.</p>
+      <div class="sign">— from whoever made you work for this message</div>
+      <button id="replay-btn">Run it back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---- Ambient background hearts ----
+  const stage = document.getElementById('stage');
+  const bgSymbols = ['🩷','✨','🎉','⭐'];
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    el.className = 'bg-heart';
+    el.textContent = bgSymbols[Math.floor(Math.random()*bgSymbols.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (14 + Math.random()*26) + 'px';
+    el.style.animationDuration = (10 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*-20) + 's';
+    document.body.appendChild(el);
+  }
+
+  // ---- Challenge logic ----
+  const zone = document.getElementById('catch-zone');
+  const meterFill = document.getElementById('meterFill');
+  const meterCount = document.getElementById('meterCount');
+  const startBtn = document.getElementById('start-btn');
+  const replayBtn = document.getElementById('replay-btn');
+  const hint = document.getElementById('hint');
+  const challengeCard = document.getElementById('challenge');
+  const revealCard = document.getElementById('reveal');
+  const timerCount = document.getElementById('timerCount');
+  const GOAL = 15;
+  const TIME_LIMIT = 60;
+  const TRAPS = ['🧦','🥔','🐍','🧅'];
+  const FAIL_LINES = [
+    "Time's up. Even Job had setbacks. Try again.",
+    "That's a loss. Regroup and come back stronger.",
+    "The socks got the better of you. Round two?",
+    "Denied. Try again — the wish isn't going anywhere."
+  ];
+  let caught = 0;
+  let timeLeft = TIME_LIMIT;
+  let spawnTimer = null;
+  let countdownTimer = null;
+  let running = false;
+
+  function updateMeter(){
+    meterFill.style.width = Math.min(100, (caught/GOAL)*100) + '%';
+    meterCount.textContent = caught + '/' + GOAL;
+  }
+
+  function updateTimerDisplay(){
+    timerCount.textContent = timeLeft + 's';
+  }
+
+  function spawnHeart(){
+    if(!running) return;
+    const isTrap = Math.random() < 0.28;
+    const item = document.createElement('div');
+    item.className = 'catch-heart';
+    item.textContent = isTrap
+      ? TRAPS[Math.floor(Math.random()*TRAPS.length)]
+      : (Math.random() < 0.15 ? '💖' : '🩷');
+    const zoneWidth = zone.clientWidth;
+    const size = 24 + Math.random()*18;
+    item.style.fontSize = size + 'px';
+    item.style.left = Math.max(4, Math.random()*(zoneWidth - size - 4)) + 'px';
+    const duration = 2.6 + Math.random()*1.8;
+    item.style.animationDuration = duration + 's';
+    zone.appendChild(item);
+
+    const removeAfter = setTimeout(()=>{ item.remove(); }, duration*1000 + 50);
+
+    item.addEventListener('click', ()=>{
+      if(item.classList.contains('pop')) return;
+      clearTimeout(removeAfter);
+      item.classList.add('pop');
+      if(isTrap){
+        caught = Math.max(0, caught - 2);
+        hint.textContent = "That's a sock, not a blessing. -2.";
+      } else {
+        caught++;
+        hint.textContent = 'Go, go, go!';
+      }
+      updateMeter();
+      setTimeout(()=> item.remove(), 350);
+      if(caught >= GOAL){
+        finishChallenge(true);
+      }
+    });
+  }
+
+  function startChallenge(){
+    if(running) return;
+    running = true;
+    caught = 0;
+    timeLeft = TIME_LIMIT;
+    updateMeter();
+    updateTimerDisplay();
+    startBtn.style.display = 'none';
+    hint.textContent = 'Go, go, go — tap the hearts, not the socks!';
+    spawnTimer = setInterval(spawnHeart, 480);
+    countdownTimer = setInterval(()=>{
+      timeLeft--;
+      updateTimerDisplay();
+      if(timeLeft <= 0){
+        finishChallenge(caught >= GOAL);
+      }
+    }, 1000);
+  }
+
+  function finishChallenge(success){
+    if(!running) return;
+    running = false;
+    clearInterval(spawnTimer);
+    clearInterval(countdownTimer);
+    zone.querySelectorAll('.catch-heart').forEach(h => h.remove());
+
+    if(success){
+      hint.textContent = 'Unlocked. Not bad. 🎉';
+      setTimeout(()=>{
+        challengeCard.style.display = 'none';
+        revealCard.style.display = 'block';
+        launchConfetti();
+      }, 500);
+    } else {
+      hint.textContent = FAIL_LINES[Math.floor(Math.random()*FAIL_LINES.length)];
+      startBtn.textContent = 'Try again';
+      startBtn.style.display = 'inline-block';
+    }
+  }
+
+  startBtn.addEventListener('click', startChallenge);
+  replayBtn.addEventListener('click', ()=>{
+    revealCard.style.display = 'none';
+    challengeCard.style.display = 'block';
+    startBtn.textContent = 'Start the challenge';
+    startBtn.style.display = 'inline-block';
+    hint.textContent = "Whenever you're ready. No rush. (There's a timer though.)";
+    caught = 0;
+    timeLeft = TIME_LIMIT;
+    updateMeter();
+    updateTimerDisplay();
+  });
+
+  // ---- Confetti ----
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#ff3e9a','#ff8fc7','#ffd76a','#fff6fa','#ffd6e8'];
+  function launchConfetti(){
+    const pieces = [];
+    const count = 140;
+    for(let i=0;i<count;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.5,
+        r: 4 + Math.random()*6,
+        c: colors[Math.floor(Math.random()*colors.length)],
+        vy: 2 + Math.random()*3,
+        vx: -1.5 + Math.random()*3,
+        rot: Math.random()*360,
+        vr: -6 + Math.random()*12,
+        shape: Math.random() < 0.5 ? 'rect' : 'circle'
+      });
+    }
+    let frames = 0;
+    const maxFrames = 260;
+    function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      pieces.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI/180);
+        ctx.fillStyle = p.c;
+        if(p.shape === 'rect'){
+          ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*1.6);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0,0,p.r/2,0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+      frames++;
+      if(frames < maxFrames){
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+      }
+    }
+    tick();
+  }
+
+  updateMeter();
+})();
+</script>
+
+</body>
+</html>
